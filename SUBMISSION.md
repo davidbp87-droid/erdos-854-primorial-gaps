@@ -35,7 +35,7 @@ not proof of absence; unpublished tables were not checked.
 gcd checks + negative controls) and `alt_verify.c` (independent C residue
 check). Reproduction and clean-copy instructions are in `README.md`.
 
-**Repository:** REPO_URL_PLACEHOLDER
+**Repository:** https://github.com/davidbp87-droid/erdos-854-primorial-gaps (initial commit 82144b3)
 
 Signed: David Balsa <davidbp87@gmail.com>
 
