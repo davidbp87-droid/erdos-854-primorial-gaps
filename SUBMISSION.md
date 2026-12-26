@@ -11,15 +11,17 @@ complete solution and no prize claim.
 **Result.** Explicit witnesses (residues + CRT starting points, verified by
 two independent implementations) that:
 
-- at $k=46$ ($199\#$), gaps 634, 638, 640, 644 occur;
-- at $k=47$ ($211\#$), every even gap from 634 to 656 occurs.
+- at $k=46$ ($199\#$), every even gap from 2 to 634 occurs (plus 638, 640,
+  644);
+- at $k=47$ ($211\#$), every even gap from 2 to 656 occurs.
 
-With the published $F(45)\ge634$ (ProjectForty2 / Erdős Frontier Atlas,
-5 Nov 2026: every even gap $\le632$ occurs at $197\#$; bracket
-$F(45)\in[634,644]$) and the elementary lifting lemma (a gap occurring at
-level $k$ occurs at level $k+1$), this gives $F(46)\ge636$ and
-$F(47)\ge658$. The witnesses are unconditional; the lower-bound conversion
-uses that cited input. No exact $F(k)$ value is claimed.
+Hence $F(46)\ge636$ and $F(47)\ge658$, **self-contained**: unlike the
+original 2026-12-25 version, this no longer rests on the published
+$F(45)\ge634$ (ProjectForty2 / Erdős Frontier Atlas, 5 Nov 2026), which
+was not re-verified. The full base chain (every even gap $\le632$ at
+$k=46$, plus explicit lifts to $k=47$) was added 2026-12-26 after the
+reviewer's PARTIAL verdict; see `FOLLOWUP.md`. The verifier asserts
+completeness of the chain. No exact $F(k)$ value is claimed.
 
 **Prior state / novelty check (2026-12-25).** OEIS A389839 reaches only
 $k\le12$; Ziller (arXiv:2007.01808) computed missing gaps for $k\le44$;

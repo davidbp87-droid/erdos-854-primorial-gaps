@@ -45,9 +45,25 @@ def check_witness(k, gap, residues, x_claimed=None):
     return x, M
 
 
+def check_completeness(witnesses):
+    """The chain must be self-contained: every even gap up to 634 at k=46
+    and up to 656 at k=47 has an explicit witness in this package, so
+    F(46) >= 636 and F(47) >= 658 need no external input."""
+    seen = [(w["k"], w["gap"]) for w in witnesses]
+    assert len(seen) == len(set(seen)), "duplicate (k, gap) witness"
+    have = set(seen)
+    missing46 = [g for g in range(2, 635, 2) if (46, g) not in have]
+    missing47 = [g for g in range(2, 657, 2) if (47, g) not in have]
+    assert not missing46, f"k=46 gaps without witness: {missing46}"
+    assert not missing47, f"k=47 gaps without witness: {missing47}"
+
+
 def main():
     data = json.loads((HERE / "witnesses.json").read_text())
     witnesses = data["witnesses"]
+    check_completeness(witnesses)
+    print("completeness OK: every even gap <= 634 at k=46 and <= 656 at k=47 "
+          "has a witness in this package")
     for w in witnesses:
         residues = {int(p): int(r) for p, r in w["residues"].items()}
         check_witness(w["k"], w["gap"], residues, int(w["x"]))
@@ -95,7 +111,30 @@ def main():
         pass
     print("control OK: same x rejected for gap 20")
 
+    # Negative control: dropping any one witness breaks completeness.
+    for drop in [(46, 632), (47, 656), (46, 2)]:
+        reduced = [w for w in witnesses if (w["k"], w["gap"]) != drop]
+        try:
+            check_completeness(reduced)
+            raise AssertionError(f"control failed: dropping {drop} accepted")
+        except AssertionError as e:
+            assert "without witness" in str(e), e
+    print("control OK: dropping a witness is rejected by completeness check")
+
+    # Negative control: a base-chain (gap <= 632) witness with a corrupted
+    # residue must be rejected.
+    w632 = next(w for w in witnesses if w["k"] == 46 and w["gap"] == 632)
+    res632 = {int(p): int(r) for p, r in w632["residues"].items()}
+    res632[3] = 0
+    try:
+        check_witness(46, 632, res632)
+        raise AssertionError("control failed: corrupted gap-632 witness accepted")
+    except AssertionError as e:
+        assert "left endpoint" in str(e), e
+    print("control OK: corrupted gap-632 base witness rejected")
+
     print(f"ALL {len(witnesses)} WITNESSES VERIFIED")
+    print("Hence, with no external input: F(46) >= 636 and F(47) >= 658.")
     return 0
 
 
